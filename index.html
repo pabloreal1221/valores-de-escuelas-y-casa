@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 Súper Prueba de Valores con Audio Instrucciones 🌟</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="contenedor">
+        <!-- Reproductor de música -->
+        <div id="musica-control">
+            <div class="control-musica">
+                <span>🎵 Música de fondo</span>
+                <button onclick="toggleMusica()" id="btnMusica">⏸️</button>
+                <input type="range" class="volumen-slider" id="volumen" min="0" max="100" value="30" onchange="cambiarVolumen(this.value)">
+            </div>
+        </div>
+
+        <!-- Audio oculto para música de fondo -->
+        <audio id="musicaFondo" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- Pantalla de inicio con audio instrucciones -->
+        <div id="pantalla-inicio">
+            <h1 style="color:var(--primario); font-size:2.5rem;">🌟 ¡Prueba de Valores! 🌟</h1>
+            
+            <!-- Reproductor de audio de instrucciones -->
+            <div id="audio-instrucciones">
+                <h3 style="margin-top:0; color:#ff9800;">🎧 INSTRUCCIONES EN AUDIO:</h3>
+                <div>
+                    <button class="btn-audio" onclick="reproducirInstruccionesCompletas()" id="btnAudioCompleto">
+                        ▶️ Escuchar instrucciones completas
+                    </button>
+                    <button class="btn-audio" onclick="detenerInstrucciones()" id="btnDetenerAudio">
+                        ⏹️ Detener
+                    </button>
+                </div>
+                <div class="indicador-audio" id="estadoAudio">🔊 Listo para reproducir</div>
+            </div>
+
+            <!-- Audio oculto para instrucciones -->
+            <audio id="audioInstrucciones" preload="auto">
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3" type="audio/mpeg">
+            </audio>
+
+            <!-- Instrucciones visuales de apoyo -->
+            <div class="instrucciones-visuales">
+                <h3>📋 Instrucciones visuales:</h3>
+                <ul>
+                    <li>🎯 <strong>Objetivo:</strong> Gana estrellas respondiendo correctamente</li>
+                    <li>✅ Presiona SÍ si la acción es correcta</li>
+                    <li>❌ Presiona NO si la acción es incorrecta</li>
+                    <li>⭐ Cada respuesta correcta = 1 estrella</li>
+                    <li>🎵 Puedes controlar la música con los botones</li>
+                    <li>🏆 10 preguntas para ser campeón</li>
+                </ul>
+            </div>
+
+            <button class="btn-inicio" onclick="empezar()">▶️ ¡EMPEZAR!</button>
+        </div>
+
+        <!-- Pantalla de juego -->
+        <div id="pantalla-juego" style="display:none;">
+            <!-- Botón para repetir instrucciones durante el juego -->
+            <div style="margin-bottom:10px;">
+                <button class="btn-audio" style="font-size:1rem; padding:8px 15px;" onclick="reproducirInstruccionesRapidas()">
+                    🔄 Repetir instrucciones
+                </button>
+            </div>
+
+            <div id="tag" class="lugar-tag">LUGAR</div>
+            <div id="emoji" class="escena-emoji">❓</div>
+            <div id="pregunta-texto">¿Cargando pregunta?</div>
+            
+            <div class="grid-respuestas">
+                <button class="btn si" onclick="validar(true)">✅ SÍ</button>
+                <button class="btn no" onclick="validar(false)">❌ NO</button>
+            </div>
+            
+            <div class="estrellas">
+                ⭐ <span id="puntos-cont">0</span> estrellas
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
